@@ -1,5 +1,5 @@
-import 'package:expense_tracker/presentation/core/app_router/app_router.dart';
-import 'package:expense_tracker/presentation/core/app_themes/app_theme.dart';
+import 'package:expense_tracker/core/app_router/app_router.dart';
+import 'package:expense_tracker/core/app_themes/app_theme.dart';
 import 'package:flutter/material.dart';
 
 void main() {

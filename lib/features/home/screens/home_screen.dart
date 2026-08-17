@@ -1,7 +1,7 @@
-import 'package:expense_tracker/presentation/features/home/screens/tabs/daily/bloc/daily_expenses_bloc.dart';
-import 'package:expense_tracker/presentation/features/home/screens/tabs/daily/screens/daily_expenses_screen.dart';
-import 'package:expense_tracker/presentation/features/home/screens/tabs/weekly/bloc/weekly_expenses_bloc.dart';
-import 'package:expense_tracker/presentation/features/home/screens/tabs/weekly/screens/weekly_expenses_screen.dart';
+import 'package:expense_tracker/features/home/screens/tabs/daily/bloc/daily_expenses_bloc.dart';
+import 'package:expense_tracker/features/home/screens/tabs/daily/screens/daily_expenses_screen.dart';
+import 'package:expense_tracker/features/home/screens/tabs/weekly/bloc/weekly_expenses_bloc.dart';
+import 'package:expense_tracker/features/home/screens/tabs/weekly/screens/weekly_expenses_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
