@@ -1,15 +1,16 @@
-import 'package:expense_tracker/presentation/features/expense_tracker/screens/tabs/tabs/daily/bloc/daily_expenses_bloc.dart';
-import 'package:expense_tracker/presentation/features/expense_tracker/screens/tabs/tabs/daily/screens/daily_expenses_screen.dart';
-import 'package:expense_tracker/presentation/features/expense_tracker/screens/tabs/tabs/weekly/bloc/weekly_expenses_bloc.dart';
-import 'package:expense_tracker/presentation/features/expense_tracker/screens/tabs/tabs/weekly/screens/weekly_expenses_screen.dart';
+import 'package:expense_tracker/presentation/features/home/screens/tabs/daily/bloc/daily_expenses_bloc.dart';
+import 'package:expense_tracker/presentation/features/home/screens/tabs/daily/screens/daily_expenses_screen.dart';
+import 'package:expense_tracker/presentation/features/home/screens/tabs/weekly/bloc/weekly_expenses_bloc.dart';
+import 'package:expense_tracker/presentation/features/home/screens/tabs/weekly/screens/weekly_expenses_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
-import '../../add_expense/screens/add_expense_screen.dart';
-import 'tabs/tabs/monthly/bloc/monthly_expenses_bloc.dart';
-import 'tabs/tabs/monthly/screens/monthly_expenses_screen.dart';
-import 'tabs/tabs/yearly/bloc/yearly_expenses_bloc.dart';
-import 'tabs/tabs/yearly/screens/yearly_expenses_screen.dart';
+import '../../../core/app_router/app_routes.dart';
+import 'tabs/monthly/bloc/monthly_expenses_bloc.dart';
+import 'tabs/monthly/screens/monthly_expenses_screen.dart';
+import 'tabs/yearly/bloc/yearly_expenses_bloc.dart';
+import 'tabs/yearly/screens/yearly_expenses_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -40,24 +41,23 @@ class _HomeScreenState extends State<HomeScreen>
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
-        title: const Text(
+        title: Text(
           'Expense Tracker',
-          style: TextStyle(fontWeight: FontWeight.bold),
-          textAlign: TextAlign.center,
+          style: Theme.of(context).textTheme.titleLarge,
         ),
       ),
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Padding(
-            padding: const EdgeInsets.only(left: 12.0, right: 12.0),
-            child: Container(
+      body: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
               width: MediaQuery.of(context).size.width * 0.95,
               height: 150,
               padding: const EdgeInsets.all(30),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(20),
-                color: Colors.deepPurple,
+                color: Theme.of(context).colorScheme.primary,
               ),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -90,21 +90,15 @@ class _HomeScreenState extends State<HomeScreen>
                 ],
               ),
             ),
-          ),
-          const SizedBox(height: 20),
-          Padding(
-            padding: const EdgeInsets.only(left: 12.0),
-            child: Text(
+            const SizedBox(height: 20),
+            Text(
               'Expenses List',
               style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
             ),
-          ),
-          Expanded(
-            child: Column(
-              children: <Widget>[
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                  child: Container(
+            Expanded(
+              child: Column(
+                children: <Widget>[
+                  Container(
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(16),
                     ),
@@ -119,7 +113,7 @@ class _HomeScreenState extends State<HomeScreen>
                         vertical: 6.0,
                       ),
                       indicator: BoxDecoration(
-                        color: Colors.deepPurple,
+                        color: const Color(0xFF673AB7),
                         borderRadius: BorderRadius.circular(12),
                       ),
                       tabs: tabs
@@ -127,35 +121,38 @@ class _HomeScreenState extends State<HomeScreen>
                           .toList(),
                     ),
                   ),
-                ),
-                const SizedBox(height: 4),
-                Expanded(
-                  child: TabBarView(
-                    controller: _tabController,
-                    children: <Widget>[
-                      BlocProvider<DailyExpensesBloc>(
-                        create: (BuildContext context) => DailyExpensesBloc(),
-                        child: const DailyExpensesScreen(),
-                      ),
-                      BlocProvider<WeeklyExpensesBloc>(
-                        create: (BuildContext context) => WeeklyExpensesBloc(),
-                        child: const WeeklyExpensesScreen(),
-                      ),
-                      BlocProvider<MonthlyExpensesBloc>(
-                        create: (BuildContext context) => MonthlyExpensesBloc(),
-                        child: const MonthlyExpensesScreen(),
-                      ),
-                      BlocProvider<YearlyExpensesBloc>(
-                        create: (BuildContext context) => YearlyExpensesBloc(),
-                        child: const YearlyExpensesScreen(),
-                      ),
-                    ],
+                  const SizedBox(height: 4),
+                  Expanded(
+                    child: TabBarView(
+                      controller: _tabController,
+                      children: <Widget>[
+                        BlocProvider<DailyExpensesBloc>(
+                          create: (BuildContext context) => DailyExpensesBloc(),
+                          child: const DailyExpensesScreen(),
+                        ),
+                        BlocProvider<WeeklyExpensesBloc>(
+                          create: (BuildContext context) =>
+                              WeeklyExpensesBloc(),
+                          child: const WeeklyExpensesScreen(),
+                        ),
+                        BlocProvider<MonthlyExpensesBloc>(
+                          create: (BuildContext context) =>
+                              MonthlyExpensesBloc(),
+                          child: const MonthlyExpensesScreen(),
+                        ),
+                        BlocProvider<YearlyExpensesBloc>(
+                          create: (BuildContext context) =>
+                              YearlyExpensesBloc(),
+                          child: const YearlyExpensesScreen(),
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
       floatingActionButton: FloatingActionButton(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
@@ -163,10 +160,7 @@ class _HomeScreenState extends State<HomeScreen>
         backgroundColor: Colors.deepPurple,
         child: const Icon(Icons.add, color: Colors.white),
         onPressed: () {
-          Navigator.push(
-            context,
-            MaterialPageRoute(builder: (context) => const AddExpenseScreen()),
-          );
+          context.push(AppRoutes.addExpense);
         },
       ),
     );

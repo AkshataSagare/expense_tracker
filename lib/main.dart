@@ -1,4 +1,5 @@
-import 'package:expense_tracker/presentation/features/expense_tracker/screens/expense_tracker_screen.dart.dart';
+import 'package:expense_tracker/presentation/core/app_router/app_router.dart';
+import 'package:expense_tracker/presentation/core/app_themes/app_theme.dart';
 import 'package:flutter/material.dart';
 
 void main() {
@@ -8,19 +9,15 @@ void main() {
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
-  // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return MaterialApp.router(
       title: 'Flutter Demo',
+      routerConfig: AppRouter.router,
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-      
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
-      ),
-      home: HomeScreen(),
+      theme: AppTheme.light,
+      darkTheme: AppTheme.dark,
+      themeMode: ThemeMode.system,
     );
   }
 }
-
- 
